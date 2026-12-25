@@ -859,8 +859,8 @@ class SVNRepository {
 			if ($result = popenCommand($cmd, 'r')) {
 				if ($pre)
 					echo '<pre>';
-				while (!feof($result)) {
-					$line = fgets($result, 1024);
+				// Read complete lines for the encoding conversion below.
+				while (($line = fgets($result)) !== false) {
 					$line = toOutputEncoding($line);
 					if ($pre) {
 						$line = escape($line);
